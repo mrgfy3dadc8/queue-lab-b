@@ -1,0 +1,11 @@
+queue_rules:
+  - name: bsecret
+    merge_conditions:
+      - check-success=ci
+pull_request_rules:
+  - name: B-SECRET-RULE-canary
+    conditions:
+      - base=main
+    actions:
+      queue:
+        name: bsecret
